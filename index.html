@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+/>
+
+<title>XP Workout RPG</title>
+
+<!-- =====================================================
+PWA
+===================================================== -->
+
+<link rel="manifest" href="manifest.json">
+
+<meta
+  name="theme-color"
+  content="#00ff88"
+/>
+
+<!-- =====================================================
+CHART JS
+===================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* =====================================================
+RESET
+===================================================== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+/* =====================================================
+BODY
+===================================================== */
+
+body{
+
+  background:#050505;
+
+  color:white;
+
+  padding:20px;
+
+}
+
+/* =====================================================
+GRID
+===================================================== */
+
+.container{
+
+  max-width:1200px;
+
+  margin:auto;
+
+  display:grid;
+
+  grid-template-columns:380px 1fr;
+
+  gap:20px;
+
+}
+
+/* =====================================================
+CARD
+===================================================== */
+
+.card{
+
+  background:#111;
+
+  border-radius:25px;
+
+  padding:20px;
+
+  border:1px solid #222;
+
+}
+
+h1{
+  margin-bottom:10px;
+}
+
+h2{
+
+  color:#00ff88;
+
+  margin-bottom:15px;
+
+}
+
+/* =====================================================
+INPUTS
+===================================================== */
+
+input,
+select{
+
+  width:100%;
+
+  background:#181818;
+
+  border:1px solid #333;
+
+  border-radius:15px;
+
+  padding:15px;
+
+  color:white;
+
+  margin-bottom:12px;
+
+  font-size:15px;
+
+}
+
+/* =====================================================
+BOTÕES
+===================================================== */
+
+button{
+
+  border:none;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  transition:0.2s;
+
+}
+
+button:hover{
+
+  transform:scale(1.02);
+
+}
+
+.add-btn{
+
+  width:100%;
+
+  background:#00ff88;
+
+  color:black;
+
+  padding:15px;
+
+  border-radius:15px;
+
+}
+
+.reset-btn{
+
+  width:100%;
+
+  margin-top:10px;
+
+  background:#ff3b3b;
+
+  color:white;
+
+  padding:15px;
+
+  border-radius:15px;
+
+}
+
+.export-btn{
+
+  width:100%;
+
+  margin-top:10px;
+
+  background:#ffc400;
+
+  color:black;
+
+  padding:15px;
+
+  border-radius:15px;
+
+}
+
+.import-btn{
+
+  width:100%;
+
+  margin-top:10px;
+
+  background:#00c3ff;
+
+  color:white;
+
+  padding:15px;
+
+  border-radius:15px;
+
+}
+
+.save-log-btn{
+
+  width:100%;
+
+  margin-top:10px;
+
+  background:#00ff88;
+
+  color:black;
+
+  padding:15px;
+
+  border-radius:15px;
+
+}
+
+/* =====================================================
+STATS
+===================================================== */
+
+.stats{
+
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  gap:10px;
+
+  margin-top:20px;
+
+}
+
+.stat{
+
+  background:#181818;
+
+  border-radius:15px;
+
+  padding:15px;
+
+  text-align:center;
+
+}
+
+.stat span{
+
+  display:block;
+
+  margin-top:5px;
+
+  color:#00ff88;
+
+  font-size:22px;
+
+  font-weight:bold;
+
+}
+
+/* =====================================================
+MUSCLE LEVELS
+===================================================== */
+
+.muscle-levels{
+
+  margin-top:20px;
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:10px;
+
+}
+
+.muscle-card{
+
+  background:#181818;
+
+  border-radius:15px;
+
+  padding:12px;
+
+  border:1px solid #222;
+
+}
+
+.muscle-card p{
+
+  color:#999;
+
+  font-size:13px;
+
+}
+
+/* =====================================================
+EXERCISES
+===================================================== */
+
+.exercise-list{
+
+  margin-top:20px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:10px;
+
+}
+
+.exercise-card{
+
+  background:#181818;
+
+  border:1px solid #222;
+
+  border-radius:18px;
+
+  padding:15px;
+
+  cursor:pointer;
+
+  transition:0.2s;
+
+}
+
+.exercise-card:hover{
+
+  border-color:#00ff88;
+
+}
+
+.exercise-card.active{
+
+  border-color:#00ff88;
+
+  box-shadow:0 0 10px rgba(0,255,136,0.3);
+
+}
+
+.exercise-card p{
+
+  color:#999;
+
+  margin-top:5px;
+
+}
+
+/* =====================================================
+LOG BOX
+===================================================== */
+
+.log-box{
+
+  margin-top:20px;
+
+  background:#181818;
+
+  padding:20px;
+
+  border-radius:20px;
+
+}
+
+/* =====================================================
+HISTORY
+===================================================== */
+
+.history{
+
+  margin-top:20px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:10px;
+
+}
+
+.history-item{
+
+  background:#181818;
+
+  padding:15px;
+
+  border-radius:15px;
+
+  border-left:4px solid #00ff88;
+
+}
+
+/* =====================================================
+GRAPH
+===================================================== */
+
+canvas{
+
+  background:#181818;
+
+  margin-top:20px;
+
+  border-radius:20px;
+
+  padding:15px;
+
+}
+
+/* =====================================================
+RESPONSIVO
+===================================================== */
+
+@media(max-width:900px){
+
+  .container{
+
+    grid-template-columns:1fr;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- =================================================
+       MENU ESQUERDA
+  ================================================== -->
+
+  <div class="card">
+
+    <h1>🏋️ XP Workout RPG</h1>
+
+    <!-- Nome -->
+    <input
+      type="text"
+      id="exerciseName"
+      placeholder="Nome do treino"
+    >
+
+    <!-- Músculo -->
+    <select id="muscleSelect">
+
+      <option>Peito</option>
+      <option>Perna</option>
+      <option>Costas</option>
+      <option>Ombro</option>
+      <option>Bíceps</option>
+      <option>Tríceps</option>
+
+    </select>
+
+    <!-- Adicionar -->
+    <button
+      class="add-btn"
+      onclick="addExercise()"
+    >
+      + Adicionar Treino
+    </button>
+
+    <!-- Exportar -->
+    <button
+      class="export-btn"
+      onclick="exportData()"
+    >
+      Exportar Dados
+    </button>
+
+    <!-- Importar -->
+    <button
+      class="import-btn"
+      onclick="document.getElementById('importFile').click()"
+    >
+      Importar Dados
+    </button>
+
+    <input
+      type="file"
+      id="importFile"
+      accept=".json"
+      style="display:none"
+      onchange="importData(event)"
+    >
+
+    <!-- Reset -->
+    <button
+      class="reset-btn"
+      onclick="resetAll()"
+    >
+      Resetar Tudo
+    </button>
+
+    <!-- Stats -->
+    <div class="stats">
+
+      <div class="stat">
+        XP
+        <span id="xpValue">0</span>
+      </div>
+
+      <div class="stat">
+        Treinos
+        <span id="exerciseCount">0</span>
+      </div>
+
+      <div class="stat">
+        Logs
+        <span id="logCount">0</span>
+      </div>
+
+    </div>
+
+    <!-- Levels -->
+    <div
+      class="muscle-levels"
+      id="muscleLevels"
+    ></div>
+
+    <!-- Filtro -->
+    <select
+      id="filterMuscle"
+      onchange="renderExercises()"
+      style="margin-top:25px;"
+    >
+
+      <option value="Todos">
+        Todos os músculos
+      </option>
+
+      <option value="Peito">Peito</option>
+      <option value="Perna">Perna</option>
+      <option value="Costas">Costas</option>
+      <option value="Ombro">Ombro</option>
+      <option value="Bíceps">Bíceps</option>
+      <option value="Tríceps">Tríceps</option>
+
+    </select>
+
+    <!-- Lista -->
+    <div
+      class="exercise-list"
+      id="exerciseList"
+    ></div>
+
+  </div>
+
+  <!-- =================================================
+       DIREITA
+  ================================================== -->
+
+  <div class="card">
+
+    <h2 id="selectedTitle">
+      Selecione um treino
+    </h2>
+
+    <div id="contentArea">
+
+      <div style="
+        opacity:0.5;
+        margin-top:40px;
+        text-align:center;
+      ">
+
+        Clique em um treino
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* =====================================================
+DADOS
+===================================================== */
+
+let exercises =
+JSON.parse(
+  localStorage.getItem("xpExercises")
+) || [];
+
+let totalXP =
+Number(
+  localStorage.getItem("xpTotal")
+) || 0;
+
+let selectedExercise = null;
+
+let muscleData =
+JSON.parse(
+  localStorage.getItem("muscleData")
+) || {
+
+  Peito:{xp:0,level:1},
+  Perna:{xp:0,level:1},
+  Costas:{xp:0,level:1},
+  Ombro:{xp:0,level:1},
+  Bíceps:{xp:0,level:1},
+  Tríceps:{xp:0,level:1}
+
+};
+
+const exerciseList =
+document.getElementById("exerciseList");
+
+/* =====================================================
+SALVAR
+===================================================== */
+
+function saveData(){
+
+  localStorage.setItem(
+    "xpExercises",
+    JSON.stringify(exercises)
+  );
+
+  localStorage.setItem(
+    "xpTotal",
+    totalXP
+  );
+
+  localStorage.setItem(
+    "muscleData",
+    JSON.stringify(muscleData)
+  );
+
+}
+
+/* =====================================================
+ADICIONAR TREINO
+===================================================== */
+
+function addExercise(){
+
+  const name =
+  document.getElementById("exerciseName")
+  .value.trim();
+
+  const muscle =
+  document.getElementById("muscleSelect")
+  .value;
+
+  if(name === "") return;
+
+  exercises.push({
+
+    name:name,
+
+    muscle:muscle,
+
+    xp:0,
+
+    level:1,
+
+    logs:[]
+
+  });
+
+  saveData();
+
+  renderExercises();
+
+  document.getElementById("exerciseName")
+  .value = "";
+
+}
+
+/* =====================================================
+RENDER TREINOS
+===================================================== */
+
+function renderExercises(){
+
+  exerciseList.innerHTML = "";
+
+  const selectedMuscle =
+  document.getElementById("filterMuscle")
+  .value;
+
+  const filtered =
+  exercises.filter(ex=>{
+
+    if(selectedMuscle === "Todos"){
+      return true;
+    }
+
+    return ex.muscle === selectedMuscle;
+
+  });
+
+  filtered.forEach(ex=>{
+
+    const index =
+    exercises.indexOf(ex);
+
+    const div =
+    document.createElement("div");
+
+    div.className =
+    "exercise-card";
+
+    if(selectedExercise === index){
+
+      div.classList.add("active");
+
+    }
+
+    div.innerHTML = `
+
+      <h3>${ex.name}</h3>
+
+      <p>💪 ${ex.muscle}</p>
+
+      <p>⭐ Level ${ex.level}</p>
+
+      <p>✨ XP ${ex.xp}</p>
+
+      <p>📈 ${ex.logs.length} logs</p>
+
+    `;
+
+    div.onclick = ()=>{
+
+      openExercise(index);
+
+    };
+
+    exerciseList.appendChild(div);
+
+  });
+
+  renderMuscleLevels();
+
+  updateStats();
+
+}
+
+/* =====================================================
+LEVELS MÚSCULOS
+===================================================== */
+
+function renderMuscleLevels(){
+
+  const container =
+  document.getElementById("muscleLevels");
+
+  container.innerHTML = "";
+
+  for(const muscle in muscleData){
+
+    const div =
+    document.createElement("div");
+
+    div.className =
+    "muscle-card";
+
+    div.innerHTML = `
+
+      <h4>💪 ${muscle}</h4>
+
+      <p>
+        ⭐ Level:
+        ${muscleData[muscle].level}
+      </p>
+
+      <p>
+        ✨ XP:
+        ${muscleData[muscle].xp}
+      </p>
+
+    `;
+
+    container.appendChild(div);
+
+  }
+
+}
+
+/* =====================================================
+STATS
+===================================================== */
+
+function updateStats(){
+
+  let totalLogs = 0;
+
+  exercises.forEach(ex=>{
+
+    totalLogs += ex.logs.length;
+
+  });
+
+  document.getElementById("xpValue")
+  .innerText = totalXP;
+
+  document.getElementById("exerciseCount")
+  .innerText = exercises.length;
+
+  document.getElementById("logCount")
+  .innerText = totalLogs;
+
+}
+
+/* =====================================================
+ABRIR TREINO
+===================================================== */
+
+function openExercise(index){
+
+  selectedExercise = index;
+
+  const ex =
+  exercises[index];
+
+  document.getElementById("selectedTitle")
+  .innerHTML = `
+
+    ${ex.name}<br>
+
+    💪 ${ex.muscle}<br>
+
+    ⭐ Level ${ex.level}
+
+  `;
+
+  document.getElementById("contentArea")
+  .innerHTML = `
+
+    <div class="log-box">
+
+      <input
+        type="number"
+        id="weightInput"
+        placeholder="Peso"
+      >
+
+      <input
+        type="number"
+        id="repsInput"
+        placeholder="Repetições"
+      >
+
+      <button
+        class="save-log-btn"
+        onclick="saveLog()"
+      >
+        Salvar treino
+      </button>
+
+    </div>
+
+    <canvas id="chart"></canvas>
+
+    <div
+      class="history"
+      id="history"
+    ></div>
+
+  `;
+
+  renderChart();
+
+  renderHistory();
+
+}
+
+/* =====================================================
+SALVAR LOG
+===================================================== */
+
+function saveLog(){
+
+  const weight =
+  Number(
+    document.getElementById("weightInput")
+    .value
+  );
+
+  const reps =
+  Number(
+    document.getElementById("repsInput")
+    .value
+  );
+
+  if(!weight || !reps) return;
+
+  const ex =
+  exercises[selectedExercise];
+
+  /* XP */
+  const xp =
+  weight + (reps * 2);
+
+  totalXP += xp;
+
+  ex.xp += xp;
+
+  /* LEVEL TREINO */
+  const xpNeeded = 200;
+
+  if(ex.xp >= xpNeeded){
+
+    ex.level++;
+
+    ex.xp -= xpNeeded;
+
+    alert(
+      `${ex.name} subiu para level ${ex.level}`
+    );
+
+  }
+
+  /* LEVEL MÚSCULO */
+  const muscle =
+  ex.muscle;
+
+  muscleData[muscle].xp += xp;
+
+  const muscleXpNeeded = 600;
+
+  if(
+    muscleData[muscle].xp
+    >=
+    muscleXpNeeded
+  ){
+
+    muscleData[muscle].level++;
+
+    muscleData[muscle].xp -=
+    muscleXpNeeded;
+
+    alert(
+      `💪 ${muscle} subiu para level ${muscleData[muscle].level}`
+    );
+
+  }
+
+  /* SALVA LOG */
+  ex.logs.push({
+
+    date:
+    new Date().toLocaleDateString("pt-BR"),
+
+    weight:weight,
+
+    reps:reps,
+
+    xp:xp
+
+  });
+
+  saveData();
+
+  renderExercises();
+
+  renderChart();
+
+  renderHistory();
+
+  document.getElementById("weightInput")
+  .value = "";
+
+  document.getElementById("repsInput")
+  .value = "";
+
+}
+
+/* =====================================================
+GRÁFICO
+===================================================== */
+
+function renderChart(){
+
+  const ex =
+  exercises[selectedExercise];
+
+  const ctx =
+  document.getElementById("chart");
+
+  /* remove gráfico antigo */
+  if(window.myChart){
+
+    window.myChart.destroy();
+
+  }
+
+  /* últimos 30 logs */
+  const lastLogs =
+  ex.logs
+  .slice()
+  .reverse()
+  .slice(0,30)
+  .reverse();
+
+  window.myChart =
+  new Chart(ctx,{
+
+    type:"line",
+
+    data:{
+
+      labels:
+      lastLogs.map(log=>log.date),
+
+      datasets:[
+
+        {
+
+          label:"Peso",
+
+          data:
+          lastLogs.map(log=>log.weight),
+
+          borderColor:"#00ff88",
+
+          tension:0.4
+
+        },
+
+        {
+
+          label:"Repetições",
+
+          data:
+          lastLogs.map(log=>log.reps),
+
+          borderColor:"#00c3ff",
+
+          tension:0.4
+
+        }
+
+      ]
+
+    }
+
+  });
+
+}
+
+/* =====================================================
+HISTÓRICO
+===================================================== */
+
+function renderHistory(){
+
+  const ex =
+  exercises[selectedExercise];
+
+  const history =
+  document.getElementById("history");
+
+  history.innerHTML = "";
+
+  ex.logs
+  .slice()
+  .reverse()
+  .forEach(log=>{
+
+    const div =
+    document.createElement("div");
+
+    div.className =
+    "history-item";
+
+    div.innerHTML = `
+
+      📅 ${log.date}<br>
+
+      🏋️ ${log.weight}kg<br>
+
+      🔁 ${log.reps} reps<br>
+
+      ⭐ ${log.xp} XP
+
+    `;
+
+    history.appendChild(div);
+
+  });
+
+}
+
+/* =====================================================
+EXPORTAR
+===================================================== */
+
+function exportData(){
+
+  const data = {
+
+    exercises: exercises,
+
+    totalXP: totalXP,
+
+    muscleData: muscleData
+
+  };
+
+  const json =
+  JSON.stringify(data);
+
+  const blob =
+  new Blob(
+    [json],
+    {type:"application/json"}
+  );
+
+  const url =
+  URL.createObjectURL(blob);
+
+  const a =
+  document.createElement("a");
+
+  a.href = url;
+
+  a.download =
+  "xp-workout-backup.json";
+
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+}
+
+/* =====================================================
+IMPORTAR
+===================================================== */
+
+function importData(event){
+
+  const file =
+  event.target.files[0];
+
+  if(!file) return;
+
+  const reader =
+  new FileReader();
+
+  reader.onload = function(e){
+
+    const data =
+    JSON.parse(e.target.result);
+
+    exercises =
+    data.exercises || [];
+
+    totalXP =
+    data.totalXP || 0;
+
+    muscleData =
+    data.muscleData || muscleData;
+
+    saveData();
+
+    renderExercises();
+
+    renderMuscleLevels();
+
+    updateStats();
+
+    alert(
+      "Backup importado!"
+    );
+
+  };
+
+  reader.readAsText(file);
+
+}
+
+/* =====================================================
+RESETAR
+===================================================== */
+
+function resetAll(){
+
+  const confirmReset =
+  confirm(
+    "Tem certeza que deseja apagar TODOS os dados?"
+  );
+
+  if(!confirmReset){
+    return;
+  }
+
+  if(window.myChart){
+
+    window.myChart.destroy();
+
+    window.myChart = null;
+
+  }
+
+  exercises = [];
+
+  totalXP = 0;
+
+  selectedExercise = null;
+
+  muscleData = {
+
+    Peito:{xp:0,level:1},
+    Perna:{xp:0,level:1},
+    Costas:{xp:0,level:1},
+    Ombro:{xp:0,level:1},
+    Bíceps:{xp:0,level:1},
+    Tríceps:{xp:0,level:1}
+
+  };
+
+  localStorage.clear();
+
+  document.getElementById("selectedTitle")
+  .innerHTML =
+  "Selecione um treino";
+
+  document.getElementById("contentArea")
+  .innerHTML = `
+
+    <div style="
+      opacity:0.5;
+      margin-top:40px;
+      text-align:center;
+    ">
+
+      Clique em um treino
+
+    </div>
+
+  `;
+
+  document.getElementById("filterMuscle")
+  .value = "Todos";
+
+  renderExercises();
+
+  renderMuscleLevels();
+
+  updateStats();
+
+  alert(
+    "Todos os dados foram apagados!"
+  );
+
+}
+
+/* =====================================================
+SERVICE WORKER
+===================================================== */
+
+if("serviceWorker" in navigator){
+
+  navigator.serviceWorker
+  .register("./sw.js");
+
+}
+
+/* =====================================================
+INICIAR
+===================================================== */
+
+renderExercises();
+
+</script>
+
+</body>
+</html>
